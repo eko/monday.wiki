@@ -1,0 +1,1 @@
+Configuration details are coming soon. See README at the moment. Thank you for your patience :)
