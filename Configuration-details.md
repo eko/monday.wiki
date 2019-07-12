@@ -1,0 +1,1 @@
+I will add some detailed notes about configuration soon. Thank you for your patience :)
