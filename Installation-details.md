@@ -1,0 +1,1 @@
+Installation details soon, see README at the moment. Thank you for your patience :)
