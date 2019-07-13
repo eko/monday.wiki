@@ -17,7 +17,9 @@ This CLI tool allows you to define a configuration to do (or mix) both local app
 
 ✅ Hot reload your applications automatically when a change is made locally
 
-✅ Port-forward an application on Kubernetes (targeting a pod via label) or over SSH
+✅ Port-forward an application locally using a remote one on Kubernetes (targeting a pod via label) or over SSH
+
+✅ Forward traffic of a remote application over Kubernetes or SSH locally (see forward types ssh-remote & kubernetes-remote)
 
 ✅ Auto reconnect when a port-forward connection is lost
 
