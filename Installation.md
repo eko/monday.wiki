@@ -44,3 +44,13 @@ Then, build the binary using the available target in Makefile:
 ```bash
 $ make build
 ```
+
+# Upgrade
+
+In order to upgrade, you can download and replace the latest binary or just use the built-in upgrade command:
+
+```bash
+$ monday upgrade
+```
+
+This will bring you to the latest available version
