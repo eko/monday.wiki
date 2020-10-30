@@ -2,16 +2,6 @@
 
 There are multiple ways for you to install the Monday binary:
 
-## One-liner
-
-The much simpler is the one-liner way: a shell script will download the right binary for you and put it in `/usr/local/bin` in order to be executable.
-
-You just have to run the following command on your terminal:
-
-```bash
-$ curl https://composieux.fr/getmonday.sh | sh
-```
-
 ## Download binary
 
 Alternatively, you can download the latest version of the binary built for your OS and architecture here:
