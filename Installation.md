@@ -2,6 +2,12 @@
 
 There are multiple ways for you to install the Monday binary:
 
+### Homebrew (macOS)
+
+```bash
+$ brew install eko/homebrew-tap/monday
+```
+
 ## Download binary
 
 Alternatively, you can download the latest version of the binary built for your OS and architecture here:
