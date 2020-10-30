@@ -19,24 +19,30 @@ First, you will define the local applications you want to work on:
   path: github.com/eko/graphql # Will find in GOPATH (as executable is "go")
   watch: true # Default: false (do not watch directory)
   hostname: graphql.svc.local # Optional, in case you want to map a specific hostname with a single IP address
-  executable: go
-  args:
-    - run
-    - cmd/main.go
-  env: # Optional, in case you want to specify some environment variables for this app
-    HTTP_PORT: 8005
   setup: # Optional, in case you want to setup the project first if directory does not exists
-    - go get github.com/eko/graphql
-    - echo You can use ~/path syntax and environment variables like $GOPATH in your commands
+    commands:
+      - go get github.com/eko/graphql
+      - echo Your project is ready, don't forget to send an email to someone@acme.tld to obtain your access.
+    env:
+      - GIT_SSH_COMMAND: ssh -i /github/.ssh/id_rsa
+  build: # Optional, in case you want to build the project before running it
+    commands:
+      - go build -mod vendor -o build/binary main.go
+  run:
+    commands: build/binary
+    env: # Optional, in case you want to specify some environment variables for this app
+      HTTP_PORT: 8005
 ```
 
 You can define as many as you want.
 
-The `hostname` will be the hostname you want to use locally to access this application: in case your application opens a HTTP server, it will have to listen on this hostname.
+First, the `setup` section helps to define commands that have to be run when application path is not found locally. This allows you to share your configuration with colleagues and setup a development environment in a same way for multiple developers.
 
-`executable` and `args` parameters define how your application is launched: you can also add some arguments if necessary and define environment variables for this process only using the `env` section.
+Then, the `hostname` will be the hostname you want to use locally to access this application: in case your application opens a HTTP server, it will have to listen on this hostname.
 
-Finally, the `setup` part helps to define commands that have to be run when application path is not found locally. This allows you to share your configuration with colleagues and setup a development environment in a same way for multiple developers.
+`command` under the `run` section define how your application is launched and you can define environment variables for this process only using the `env` section.
+
+Optionally, you can also add a `build` section that will be run just before the `run` one. When a change is detected on your application, both build & run sections will be re-played.
 
 # Configure forwards
 
